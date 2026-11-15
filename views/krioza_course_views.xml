@@ -7,9 +7,14 @@
             <list string="Courses">
                 <field name="name"/>
                 <field name="code"/>
-                <field name="duration_hours"/>
-                <field name="max_seats"/>
-                <field name="description" optional="hide"/>
+                <field name="level" widget="badge"/>
+                <field name="start_date"/>
+                <field name="end_date" optional="hide"/>
+                <field name="is_online" widget="boolean_toggle" optional="show"/>
+                <field name="duration_hours" optional="hide"/>
+                <field name="max_seats" optional="show"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="price" optional="show"/>
             </list>
         </field>
     </record>
@@ -20,6 +25,7 @@
         <field name="arch" type="xml">
             <form string="Course">
                 <sheet>
+                    <field name="image" widget="image" class="oe_avatar"/>
                     <div class="oe_title">
                         <label for="name"/>
                         <h1>
@@ -29,15 +35,28 @@
                     <group>
                         <group string="General">
                             <field name="code"/>
+                            <field name="level" widget="radio" options="{'horizontal': true}"/>
+                            <field name="is_online"/>
+                        </group>
+                        <group string="Dates">
+                            <field name="start_date"/>
+                            <field name="end_date"/>
                         </group>
                         <group string="Capacity">
                             <field name="duration_hours"/>
                             <field name="max_seats"/>
                         </group>
+                        <group string="Price">
+                            <field name="price"/>
+                            <field name="currency_id"/>
+                        </group>
                     </group>
                     <notebook>
                         <page string="Description" name="description">
                             <field name="description" placeholder="What will trainees learn in this course?"/>
+                        </page>
+                        <page string="Syllabus" name="syllabus">
+                            <field name="syllabus"/>
                         </page>
                     </notebook>
                 </sheet>
