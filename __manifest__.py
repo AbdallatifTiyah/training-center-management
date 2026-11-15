@@ -12,7 +12,11 @@ Manage courses, sessions, trainers, trainees and registrations.
     'website': 'https://krioza.com',
     'license': 'LGPL-3',
     'depends': ['base'],
-    'data': [],
+    'data': [
+        'security/ir.access.csv',
+        'views/krioza_course_views.xml',
+        'views/Krioza_menus.xml',
+    ],
     'application': True,
     'installable': True,
 }

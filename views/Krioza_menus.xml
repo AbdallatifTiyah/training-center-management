@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="krioza_menu_item"
+              name="Krioza Academy"
+              web_icon="Krioza_training,static/description/krioza_academy_logo.png"
+              sequence="10">
+              <menuitem id="krioza_menu_training" name="Training" sequence="10">
+                    <menuitem id="krioza_menu_course" action="krioza_course_action" sequence="10"/>
+              </menuitem>
+    </menuitem>
+</odoo>
