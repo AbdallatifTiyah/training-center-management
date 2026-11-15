@@ -7,6 +7,7 @@ class KriozaCourse(models.Model):
     _order = 'name'
 
     name = fields.Char(string='Course Name', required=True)
-    code = fields.Char(string='Code', help='Shore code, for example ODOO')
-    description = fields.Text(string = 'Description')
-    duration_hours = fields.Float(string='Max Seats', default=20)
+    code = fields.Char(string='Code', help='Short code, for example ODOO-DEV')
+    description = fields.Text(string='Description')
+    duration_hours = fields.Float(string='Planned Hours')
+    max_seats = fields.Integer(string='Max Seats', default=20)

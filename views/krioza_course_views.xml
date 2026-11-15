@@ -1,50 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="krioza_course_view_list" model="ir.ui.view">
-        <field name="name">Krioza.course.list</field>
+        <field name="name">krioza.course.list</field>
         <field name="model">krioza.course</field>
         <field name="arch" type="xml">
-            <list>
+            <list string="Courses">
                 <field name="name"/>
                 <field name="code"/>
                 <field name="duration_hours"/>
+                <field name="max_seats"/>
+                <field name="description" optional="hide"/>
             </list>
         </field>
     </record>
-    
+
     <record id="krioza_course_view_form" model="ir.ui.view">
-        <field name="name">Krioza.course.form</field>
+        <field name="name">krioza.course.form</field>
         <field name="model">krioza.course</field>
         <field name="arch" type="xml">
             <form string="Course">
-                <div class="oe_title">
-                    <label for="name"/>
-                    <h1>
-                        <field name="name" placeholder="write a name"/>
-                    </h1>
-                </div>
-                <group>
-                    <group string="General">
-                        <field name="code"/>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Odoo Development"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="General">
+                            <field name="code"/>
+                        </group>
+                        <group string="Capacity">
+                            <field name="duration_hours"/>
+                            <field name="max_seats"/>
+                        </group>
                     </group>
-                    <group string="Capactiy">
-                        <field name="duration_hours"/>
-                    </group>
-                </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="What will trainees learn in this course?"/>
+                        </page>
+                    </notebook>
+                </sheet>
             </form>
         </field>
     </record>
-    
-    
-    
-    
+
     <record id="krioza_course_action" model="ir.actions.act_window">
         <field name="name">Courses</field>
         <field name="res_model">krioza.course</field>
         <field name="view_mode">list,form</field>
         <field name="help" type="html">
-        <p class="o_view_nocontent_smiling_face"> Create your first course
-        </p>
+            <p class="o_view_nocontent_smiling_face">
+                Create your first course
+            </p>
+            <p>
+                Courses are the training programs offered by Krioza Academy.
+            </p>
         </field>
     </record>
 </odoo>
