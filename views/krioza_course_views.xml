@@ -35,6 +35,8 @@
                     <group>
                         <group string="General">
                             <field name="code"/>
+                            <field name="category_id"/>
+                            <field name="trainer_id"/>
                             <field name="level" widget="radio" options="{'horizontal': true}"/>
                             <field name="is_online"/>
                         </group>
@@ -64,6 +66,29 @@
         </field>
     </record>
 
+    <record id="krioza_course_view_search" model="ir.ui.view">
+        <field name="name">krioza.course.search</field>
+        <field name="model">krioza.course</field>
+        <field name="arch" type="xml">
+            <search string="Courses">
+                <field name="name" string="Course"
+                       filter_domain="['|', ('name', 'ilike', self), ('code', 'ilike', self)]"/>
+                <field name="level"/>
+                <field name="description"/>
+                <filter string="Online" name="filter_online" domain="[('is_online', '=', True)]"/>
+                <filter string="In Person" name="filter_in_person" domain="[('is_online', '=', False)]"/>
+                <separator/>
+                <filter string="Upcoming" name="filter_upcoming" domain="[('start_date', '&gt;=', 'today')]"/>
+                <filter string="Start Date" name="filter_start_date" date="start_date"/>
+                <group>
+                    <filter string="Level" name="group_by_level" context="{'group_by': 'level'}"/>
+                    <filter string="Online" name="group_by_online" context="{'group_by': 'is_online'}"/>
+                    <filter string="Start Month" name="group_by_start_month" context="{'group_by': 'start_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
     <record id="krioza_course_action" model="ir.actions.act_window">
         <field name="name">Courses</field>
         <field name="res_model">krioza.course</field>
@@ -78,3 +103,5 @@
         </field>
     </record>
 </odoo>
+
+

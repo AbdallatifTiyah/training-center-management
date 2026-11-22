@@ -7,5 +7,8 @@
         <menuitem id="krioza_menu_training" name="Training" sequence="10">
             <menuitem id="krioza_menu_course" action="krioza_course_action" sequence="10"/>
         </menuitem>
+        <menuitem id="krioza_menu_configuration" name="Configuration" sequence="90">
+            <menuitem id="krioza_menu_course_category" action="krioza_course_category_action" sequence="10"/>
+        </menuitem>
     </menuitem>
 </odoo>

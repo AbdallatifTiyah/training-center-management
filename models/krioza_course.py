@@ -35,3 +35,14 @@ class KriozaCourse(models.Model):
     price = fields.Monetary(string='Price', currency_field='currency_id')
     syllabus = fields.Html(string='Syllabus')
     image = fields.Image(string='Image', max_width=512, max_height=512)
+
+    category_id = fields.Many2one(
+        'krioza.course.category',
+        string='Category',
+        ondelete='restrict',
+    )
+    trainer_id = fields.Many2one(
+        'res.partner',
+        string='Trainer',
+        domain=[('is_company', '=', False)],
+    )
