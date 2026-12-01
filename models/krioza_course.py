@@ -1,4 +1,4 @@
-from odoo import fields, models
+from odoo import api, fields, models
 
 
 class KriozaCourse(models.Model):
@@ -55,3 +55,33 @@ class KriozaCourse(models.Model):
         column2='partner_id',
         string='Trainees',
     )
+
+    session_count = fields.Integer(string='Sessions Count', compute='_compute_session_count')
+    trainee_count = fields.Integer(string='Trainees Count', compute='_compute_trainee_count', store=True)
+    seats_left = fields.Integer(string='Seats Left', compute='_compute_seats', store=True)
+    seats_taken_percent = fields.Float(string='Seats Taken (%)', compute='_compute_seats', store=True)
+    scheduled_hours = fields.Float(string='Scheduled Hours', compute='_compute_scheduled_hours', store=True)
+
+    @api.depends('session_ids')
+    def _compute_session_count(self):
+        for course in self:
+            course.session_count = len(course.session_ids)
+
+    @api.depends('trainee_ids')
+    def _compute_trainee_count(self):
+        for course in self:
+            course.trainee_count = len(course.trainee_ids)
+
+    @api.depends('max_seats', 'trainee_count')
+    def _compute_seats(self):
+        for course in self:
+            course.seats_left = course.max_seats - course.trainee_count
+            if course.max_seats:
+                course.seats_taken_percent = course.trainee_count * 100.0 / course.max_seats
+            else:
+                course.seats_taken_percent = 0.0
+
+    @api.depends('session_ids.duration')
+    def _compute_scheduled_hours(self):
+        for course in self:
+            course.scheduled_hours = sum(course.session_ids.mapped('duration'))

@@ -7,6 +7,8 @@
             <list string="Courses">
                 <field name="name"/>
                 <field name="code"/>
+                <field name="category_id"/>
+                <field name="trainer_id" optional="show"/>
                 <field name="level" widget="badge"/>
                 <field name="start_date"/>
                 <field name="end_date" optional="hide"/>
@@ -15,6 +17,9 @@
                 <field name="max_seats" optional="show"/>
                 <field name="currency_id" column_invisible="True"/>
                 <field name="price" optional="show"/>
+                <field name="trainee_count" optional="show"/>
+                <field name="seats_left" optional="show"/>
+                <field name="seats_taken_percent" widget="progressbar" optional="show"/>
             </list>
         </field>
     </record>
@@ -43,6 +48,17 @@
                         <group string="Dates">
                             <field name="start_date"/>
                             <field name="end_date"/>
+                        </group>
+                        <group string="Seats">
+                            <field name="max_seats"/>
+                            <field name="trainee_count"/>
+                            <field name="seats_left"/>
+                            <field name="seats_taken_percent" widget="progressbar"/>
+                        </group>
+                        <group string="Hours">
+                            <field name="duration_hours"/>
+                            <field name="scheduled_hours" widget="float_time"/>
+                            <field name="session_count"/>
                         </group>
                         <group string="Capacity">
                             <field name="duration_hours"/>
@@ -94,12 +110,18 @@
                        filter_domain="['|', ('name', 'ilike', self), ('code', 'ilike', self)]"/>
                 <field name="level"/>
                 <field name="description"/>
+                <field name="category_id"/>
+                <field name="trainer_id"/>
                 <filter string="Online" name="filter_online" domain="[('is_online', '=', True)]"/>
                 <filter string="In Person" name="filter_in_person" domain="[('is_online', '=', False)]"/>
                 <separator/>
                 <filter string="Upcoming" name="filter_upcoming" domain="[('start_date', '&gt;=', 'today')]"/>
                 <filter string="Start Date" name="filter_start_date" date="start_date"/>
+                <filter string="Seats Available" name="filter_seats_available" domain="[('seats_left', '&gt;', 0)]"/>
+                <filter string="Full" name="filter_full" domain="[('seats_left', '&lt;=', 0)]"/>
                 <group>
+                    <filter string="Category" name="group_by_category" context="{'group_by': 'category_id'}"/>
+                    <filter string="Trainer" name="group_by_trainer" context="{'group_by': 'trainer_id'}"/>
                     <filter string="Level" name="group_by_level" context="{'group_by': 'level'}"/>
                     <filter string="Online" name="group_by_online" context="{'group_by': 'is_online'}"/>
                     <filter string="Start Month" name="group_by_start_month" context="{'group_by': 'start_date:month'}"/>
