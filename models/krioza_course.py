@@ -46,3 +46,12 @@ class KriozaCourse(models.Model):
         string='Trainer',
         domain=[('is_company', '=', False)],
     )
+
+    session_ids = fields.One2many('krioza.session', 'course_id', string='Sessions')
+    trainee_ids = fields.Many2many(
+        'res.partner',
+        relation='krioza_course_trainee_rel',
+        column1='course_id',
+        column2='partner_id',
+        string='Trainees',
+    )

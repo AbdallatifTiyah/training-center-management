@@ -54,6 +54,25 @@
                         </group>
                     </group>
                     <notebook>
+                        <page string="Sessions" name="sessions">
+                            <field name="session_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="start_datetime"/>
+                                    <field name="duration" widget="float_time"/>
+                                    <field name="room"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Trainees" name="trainees">
+                            <field name="trainee_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="email"/>
+                                    <field name="phone"/>
+                                </list>
+                            </field>
+                        </page>
                         <page string="Description" name="description">
                             <field name="description" placeholder="What will trainees learn in this course?"/>
                         </page>

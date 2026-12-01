@@ -16,6 +16,7 @@ Manage courses, sessions, trainers, trainees and registrations.
         'security/ir.access.csv',
         'views/krioza_course_views.xml',
         'views/krioza_course_category_views.xml',
+        'views/krioza_session_views.xml',
         'views/Krioza_menus.xml'
     ],
     'application': True,
